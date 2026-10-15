@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body { @apply antialiased; background: radial-gradient(ellipse at top, #16302a 0%, #08130f 65%); color: #fbf0db; }
+
+/* Shared building blocks. Colors come from the .learn theme below. */
+.panel { @apply rounded-xl p-4; }
+.panel-title { @apply text-sm; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400; }
+.btn-primary { @apply btn; }
+.input { @apply w-full rounded-lg border px-3 py-2 text-sm focus:outline-none; }
+.label { @apply mb-1 block text-sm font-semibold; }
+.hint { @apply mt-1 text-xs; }
+.pill { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-semibold; }
+.pill::before { content: ""; @apply h-1.5 w-1.5 rounded-full bg-current; }
+
+/* Questkeep Learn: forest storybook look from the master reference. Everything is
+   scoped under .learn. */
+
+.learn {
+  --grove: #0e2224;      /* sidebar and deep shade */
+  --grove-2: #163234;
+  --moss: #4e522d;
+  --cream: #fbf0db;      /* parchment plaques */
+  --cream-2: #f3e3c2;
+  --ink: #2b2016;        /* text on parchment */
+  --bark: #6b4f2a;
+  --berry: #b8322a;      /* banners */
+  --honey: #e8b84a;
+  color: var(--cream);
+}
+
+.learn-shell { display: grid; overflow: hidden; border-radius: 16px; border: 1px solid #2c4a3e; background: radial-gradient(ellipse at top, #1d3a2f 0%, #0b1a17 70%); box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+@media (min-width: 900px) { .learn-shell { grid-template-columns: 200px minmax(0, 1fr); } }
+
+/* Sidebar, as in the reference: compass, wordmark, outlined nav with a framed active item. */
+.learn-side { background: var(--grove); border-bottom: 1px solid #23403a; padding: 14px; }
+@media (min-width: 900px) { .learn-side { border-bottom: 0; border-right: 1px solid #23403a; padding: 18px 12px; } }
+.learn-brand { display: flex; align-items: center; gap: 10px; }
+.learn-brand img { width: 44px; height: 44px; border-radius: 50%; }
+.learn-word { font-family: var(--font-display), Georgia, serif; line-height: 1; }
+.learn-word b { display: block; font-size: 22px; font-weight: 700; color: var(--cream); letter-spacing: .02em; }
+.learn-word span { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .38em; color: var(--honey); }
+.learn-nav { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+@media (min-width: 900px) { .learn-nav { flex-direction: column; flex-wrap: nowrap; margin-top: 22px; } }
+.learn-nav-item { display: flex; align-items: center; gap: 10px; border: 1px solid transparent; border-radius: 8px; padding: 7px 10px; font-family: var(--font-display), Georgia, serif; font-size: 14px; color: var(--cream-2); }
+.learn-nav-item svg { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+a.learn-nav-item:hover { border-color: rgba(232,184,74,.5); color: var(--honey); }
+.learn-nav-item[aria-current="page"] { border-color: var(--honey); background: #273321; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); }
+.learn-nav-item[aria-disabled="true"] { opacity: .45; cursor: default; }
+.learn-nav-item small { margin-left: auto; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+.learn-main { min-width: 0; padding: 16px; }
+@media (min-width: 900px) { .learn-main { padding: 20px; } }
+
+/* Parchment panels. */
+.learn .panel { border-radius: 12px; border: 1px solid #c9a978; background: var(--cream); color: var(--ink); padding: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.35), inset 0 0 0 3px rgba(255,255,255,.35); }
+.learn .panel-title { font-family: var(--font-display), Georgia, serif; font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--berry); }
+.learn .label { color: var(--ink); }
+.learn .hint { color: #6b5a44; }
+.learn .input { border-color: #c9a978; background: #fffaf0; color: var(--ink); }
+.learn .input::placeholder { color: #a8957a; }
+.learn .input:focus { border-color: var(--berry); box-shadow: 0 0 0 1px rgba(184,50,42,.4); }
+.learn .btn-primary { background: linear-gradient(#c8463b, #9c2a22); color: #fff7e8; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 2px 0 #5e1a14; }
+.learn .btn-primary:hover { background: linear-gradient(#b63c32, #86231c); }
+.learn-chip { border-radius: 999px; border: 1px solid #c9a978; background: #fffaf0; padding: 4px 12px; font-size: 12px; font-weight: 600; text-transform: capitalize; color: #5b4523; transition: background .15s, border-color .15s; }
+.learn-chip:hover { border-color: var(--berry); }
+.learn-chip[aria-pressed="true"] { border-color: var(--berry); background: #f6d9c8; color: #7a1f18; }
+.learn .pill-queued { border-color: #c9a978; background: #f3e3c2; color: #6b4f2a; }
+.learn-back { font-size: 14px; color: var(--cream-2); }
+.learn-back:hover { color: var(--honey); }
+.learn-kicker { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--berry); }
+.learn-h1 { font-family: var(--font-display), Georgia, serif; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+
+/* Path cards: scene art over a parchment plaque. */
+.learn-card { display: flex; width: 100%; flex-direction: column; overflow: hidden; border-radius: 14px; border: 1px solid #c9a978; background: var(--cream); color: var(--ink); box-shadow: 0 8px 20px rgba(0,0,0,.4); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.learn-card:hover, .learn-card:focus-visible, .learn-card[data-on="true"] { transform: translateY(-3px); border-color: var(--honey); box-shadow: 0 12px 26px rgba(0,0,0,.5), 0 0 0 2px rgba(232,184,74,.6); outline: none; }
+.learn-card-art { position: relative; aspect-ratio: 365 / 220; overflow: hidden; }
+.learn-card-art img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.learn-card:hover .learn-card-art img, .learn-card[data-on="true"] .learn-card-art img { transform: scale(1.04); }
+.learn-card-title { position: absolute; inset: auto 0 0 0; padding: 18px 12px 8px; background: linear-gradient(to top, rgba(14,34,36,.9), transparent); font-family: var(--font-display), Georgia, serif; color: var(--cream); }
+.learn-card-title b { display: block; font-size: 19px; letter-spacing: .03em; }
+.learn-card-title span { font-size: 11px; letter-spacing: .14em; color: var(--honey); }
+
+/* ---------- Town ---------- */
+
+.lt-town { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid #3a5a48; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+/* Covers the reference's baked-in wordmark in the top-left corner. */
+.lt-plaque { position: absolute; left: 0; top: 0; width: 21%; height: 15.5%; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 1.4%; border-bottom-right-radius: 12px; background: var(--grove); border: solid #c9a978; border-width: 0 1px 1px 0; font-family: var(--font-display), Georgia, serif; }
+.lt-plaque-title { white-space: nowrap; font-size: clamp(10px, 2.2vw, 24px); font-weight: 700; color: var(--cream); line-height: 1; }
+.lt-plaque-sub { font-size: clamp(7px, .9vw, 11px); letter-spacing: .1em; color: var(--honey); line-height: 1.1; }
+
+/* Invisible hit areas over the painted signs; they glow when their path is highlighted. */
+.lt-sign { position: absolute; width: 16%; height: 7%; transform: translate(-50%, -50%); border-radius: 6px; z-index: 120; transition: box-shadow .25s, background .25s; }
+.lt-sign:hover, .lt-sign:focus-visible, .lt-sign-on { background: rgba(255,240,200,.18); box-shadow: 0 0 0 2px var(--honey), 0 0 22px 6px rgba(243,212,136,.55); outline: none; }
+
+.lt-agent { position: absolute; transform: translate(-50%, -92%); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.lt-body { position: relative; display: block; }
+/* A cream sticker outline lifts sprites off the busy painting, like the reference sheet. */
+.lt-kid, .lt-guide-img { filter: drop-shadow(1px 0 0 #fff4dc) drop-shadow(-1px 0 0 #fff4dc) drop-shadow(0 1px 0 #fff4dc) drop-shadow(0 -1px 0 #fff4dc) drop-shadow(0 3px 2px rgba(0,0,0,.55)); }
+.lt-kid { display: block; height: 44px; width: auto; }
+.lt-body::after { content: ""; position: absolute; left: 50%; bottom: -3px; width: 70%; height: 6px; transform: translateX(-50%); border-radius: 50%; background: rgba(0,0,0,.35); z-index: -1; }
+.lt-walking { animation: lt-step .34s ease-in-out infinite; }
+@keyframes lt-step { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-3px) rotate(3deg); } }
+.lt-idle { animation: lt-breathe 2.8s ease-in-out infinite; }
+@keyframes lt-breathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+.lt-name { margin-top: 2px; border-radius: 4px; background: rgba(251,240,219,.95); padding: 0 5px; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--ink); white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.lt-name-guide { background: var(--grove); color: var(--cream); border: 1px solid #c9a978; }
+.lt-role { font-weight: 500; opacity: .75; }
+
+.lt-guide-img { display: block; height: 72px; width: auto; transition: height .3s, filter .3s; animation: lt-breathe 3.2s ease-in-out infinite; }
+.lt-guide-on { height: 84px; filter: drop-shadow(1px 0 0 #fff4dc) drop-shadow(-1px 0 0 #fff4dc) drop-shadow(0 1px 0 #fff4dc) drop-shadow(0 -1px 0 #fff4dc) drop-shadow(0 0 10px rgba(243,212,136,.95)); }
+
+.lt-bubble { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 170px; border-radius: 8px; border: 1px solid #c9a978; background: var(--cream); color: var(--ink); padding: 3px 8px; font-size: 11px; font-weight: 600; line-height: 1.3; box-shadow: 0 4px 10px rgba(0,0,0,.4); animation: lt-pop .25s ease-out; }
+.lt-bubble::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--cream); }
+.lt-bubble-right { left: auto; right: -8px; transform: none; animation: none; } .lt-bubble-right::after { left: auto; right: 18px; }
+.lt-bubble-left { left: -8px; transform: none; animation: none; } .lt-bubble-left::after { left: 22px; }
+@keyframes lt-pop { from { opacity: 0; transform: translate(-50%, 4px); } }
+
+.lt-prop { position: absolute; pointer-events: none; }
+/* Owl reads aloud: pages turn and letters drift up. */
+.lt-book { inset: 0; }
+.lt-page { position: absolute; left: 58%; top: 42%; width: 12px; height: 14px; background: #f6efdc; border-radius: 1px 3px 3px 1px; transform-origin: left center; box-shadow: 0 1px 2px rgba(0,0,0,.4); animation: lt-turn 2.2s ease-in-out infinite; }
+@keyframes lt-turn { 0%, 40% { transform: perspective(40px) rotateY(0); } 70%, 100% { transform: perspective(40px) rotateY(-170deg); } }
+/* Stag teaches at a small chalkboard whose lines write themselves. */
+.lt-board { right: calc(100% - 4px); bottom: 10px; width: 26px; height: 20px; border: 2px solid var(--bark); border-radius: 2px; background: #22392e; padding: 3px; display: flex; flex-direction: column; gap: 3px; }
+.lt-board i { display: block; height: 2px; width: 0; border-radius: 1px; background: #f1f5f9; animation: lt-chalk 3.6s linear infinite; }
+.lt-board i:nth-child(2) { animation-delay: 1.2s; } .lt-board i:nth-child(3) { animation-delay: 2.4s; }
+@keyframes lt-chalk { 0% { width: 0; } 25%, 100% { width: 100%; } }
+/* Heron studies the stars: a sweeping beam and rising star notes. */
+.lt-study { inset: 0; }
+.lt-beam { position: absolute; left: 50%; bottom: 70%; width: 60px; height: 80px; transform-origin: bottom left; background: linear-gradient(to top, rgba(243,212,136,.45), transparent); clip-path: polygon(0 100%, 12% 100%, 100% 0, 60% 0); animation: lt-sweep 3s ease-in-out infinite alternate; }
+@keyframes lt-sweep { from { transform: rotate(10deg); } to { transform: rotate(34deg); } }
+.lt-note { position: absolute; left: 50%; top: 0; font-size: 11px; font-weight: 800; color: #fde68a; text-shadow: 0 0 6px rgba(253,230,138,.9); opacity: 0; animation: lt-rise 2.6s ease-out infinite; }
+.lt-note-2 { animation-delay: .85s; } .lt-note-3 { animation-delay: 1.7s; }
+.lt-book .lt-note { color: var(--cream); text-shadow: 0 0 5px rgba(0,0,0,.7); }
+@keyframes lt-rise { 0% { opacity: 0; transform: translate(-50%, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(12px, -44px); } }
+
+/* Ambient life: a glowing wisp by the Toad's garden and a bird crossing the sky. */
+.lt-firefly { position: absolute; z-index: 95; width: 4%; animation: lt-float 4.5s ease-in-out infinite; pointer-events: none; }
+.lt-firefly img { width: 100%; filter: drop-shadow(0 0 10px rgba(253,230,138,.95)); }
+@keyframes lt-float { 0%,100% { transform: translate(0, 0); } 33% { transform: translate(14px, -10px); } 66% { transform: translate(-8px, -18px); } }
+.lt-bird { position: absolute; z-index: 130; top: 8%; left: -12%; width: 8%; animation: lt-fly 18s linear infinite; pointer-events: none; }
+.lt-bird img { width: 100%; animation: lt-flap .5s ease-in-out infinite alternate; }
+@keyframes lt-fly { 0% { transform: translate(0, 0); } 60% { transform: translate(1500%, 120%); } 100% { transform: translate(1500%, 120%); } }
+@keyframes lt-flap { to { transform: translateY(-4px) scaleY(.9); } }
+
+@media (max-width: 640px) {
+  .lt-kid { height: 26px; }
+  .lt-guide-img { height: 32px; } .lt-guide-on { height: 38px; }
+  .lt-plaque-sub { display: none; }
+  .lt-name { font-size: 8px; padding: 0 3px; }
+  .lt-role { display: none; }
+  .lt-bubble { max-width: 120px; font-size: 10px; }
+  .lt-prop { transform: scale(.65); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-walking, .lt-idle, .lt-guide-img, .lt-prop, .lt-prop *, .lt-bubble, .lt-firefly, .lt-bird, .lt-bird img { animation: none !important; }
+  .lt-bird { display: none; }
+  .lt-board i { width: 100%; } .lt-note { opacity: 1; }
+}
